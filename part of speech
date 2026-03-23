@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Part of Speech Complete</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+  <div class="max-w-4xl mx-auto bg-white p-6 rounded-2xl shadow">
+
+    <h1 class="text-3xl font-bold mb-4">📘 Part of Speech ครบจบในหน้าเดียว</h1>
+
+    <!-- THEORY -->
+    <div class="mb-8">
+      <h2 class="text-xl font-semibold mb-2">📖 สรุปทฤษฎี</h2>
+
+      <div class="mb-3">
+        <b>Noun:</b> คำที่เป็น คน สัตว์ สิ่งของ ความคิด<br>
+        หน้าที่: ประธาน / กรรม<br>
+      </div>
+
+      <div class="mb-3">
+        <b>Verb:</b> คำกริยาแสดงการกระทำหรือสภาพ<br>
+        เช่น run, eat, is
+      </div>
+
+      <div class="mb-3">
+        <b>Adjective:</b> ขยายคำนาม<br>
+        เช่น beautiful girl
+      </div>
+
+      <div class="mb-3">
+        <b>Adverb:</b> ขยายกริยา / adj / adv<br>
+        เช่น run quickly
+      </div>
+
+      <div class="mb-3">
+        <b>Pronoun:</b> แทนคำนาม เช่น he, she, they
+      </div>
+
+      <div class="mb-3">
+        <b>Preposition:</b> บอกตำแหน่ง เช่น in, on, at
+      </div>
+
+      <div class="mb-3">
+        <b>Conjunction:</b> เชื่อมคำ เช่น and, but, because
+      </div>
+
+      <div class="mb-3">
+        <b>Interjection:</b> คำอุทาน เช่น wow!, oh!
+      </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div>
+      <h2 class="text-xl font-semibold mb-2">📝 แบบทดสอบ</h2>
+      <div id="quiz"></div>
+
+      <button onclick="checkAnswers()" class="mt-4 bg-blue-500 text-white px-4 py-2 rounded-xl">ตรวจคำตอบ</button>
+
+      <div id="result" class="mt-4 text-lg font-semibold"></div>
+      <div id="explain" class="mt-4"></div>
+    </div>
+  </div>
+
+<script>
+const questions = [
+  {
+    q: "She sings very ______",
+    options: ["beautiful", "beauty", "beautifully"],
+    answer: 2,
+    explain: "ต้องใช้ adverb ขยายกริยา sings → beautifully"
+  },
+  {
+    q: "He made me ______ homework again",
+    options: ["to do", "doing", "do"],
+    answer: 2,
+    explain: "make + object + V1 → do"
+  },
+  {
+    q: "There are ______ students in the room",
+    options: ["much", "many", "a little"],
+    answer: 1,
+    explain: "students นับได้ → many"
+  },
+  {
+    q: "She is a very ______ girl",
+    options: ["beautiful", "beautifully", "beauty"],
+    answer: 0,
+    explain: "ขยาย noun ต้องใช้ adjective"
+  },
+  {
+    q: "I am interested ______ English",
+    options: ["in", "on", "at"],
+    answer: 0,
+    explain: "ใช้ interested in"
+  }
+];
+
+const quizDiv = document.getElementById("quiz");
+
+questions.forEach((item, index) => {
+  let html = `<div class="mb-4">
+    <p class="font-medium">${index + 1}. ${item.q}</p>`;
+
+  item.options.forEach((opt, i) => {
+    html += `
+      <label class="block">
+        <input type="radio" name="q${index}" value="${i}"> ${opt}
+      </label>`;
+  });
+
+  html += `</div>`;
+  quizDiv.innerHTML += html;
+});
+
+function checkAnswers() {
+  let score = 0;
+  let explainHTML = "";
+
+  questions.forEach((item, index) => {
+    const selected = document.querySelector(`input[name="q${index}"]:checked`);
+    if (selected && parseInt(selected.value) === item.answer) {
+      score++;
+    }
+    explainHTML += `<p>${index+1}. ${item.explain}</p>`;
+  });
+
+  document.getElementById("result").innerText = `คุณได้ ${score} / ${questions.length} คะแนน`;
+  document.getElementById("explain").innerHTML = explainHTML;
+}
+</script>
+</body>
+</html>
